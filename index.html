@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Statistics × Trustworthy AI — 2026 Landscape</title>
+<meta name="description" content="How statistics and AI are converging in 2026 — themes, shifts, and ten papers read in full." />
+<style>
+  :root{
+    --navy:#081538;
+    --navy-2:#1a2856;
+    --blue:#0F29FF;
+    --blue-soft:#2E4BFF;
+    --teal:#21BF97;
+    --purple:#7D00E0;
+    --orange:#FD6E0B;
+    --red:#8B0000;
+    --green:#108A40;
+
+    --ink:#0B1A3A;
+    --ink-2:#2A324B;
+    --muted:#5B6478;
+    --line:#DEE1EA;
+    --line-2:#EFF1F6;
+    --bg:#F7F8FC;
+    --bg-2:#FFFFFF;
+    --chip:#F2F4F9;
+
+    --shadow-1:0 1px 3px rgba(11,26,58,0.06),0 1px 2px rgba(11,26,58,0.04);
+    --shadow-2:0 4px 14px rgba(11,26,58,0.08),0 2px 6px rgba(11,26,58,0.05);
+    --shadow-3:0 20px 60px rgba(11,26,58,0.25);
+
+    --radius:10px;
+    --radius-lg:14px;
+
+    --font-body:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --font-title:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+
+    --max:1360px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.55;
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    letter-spacing:-0.005em;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .inner{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+  /* ── Hero ───────────────────────────────────────────────────────────────── */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1200px 500px at 10% -20%, rgba(15,41,255,0.35), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(33,191,151,0.20), transparent 60%),
+      radial-gradient(700px 400px at 60% 120%, rgba(125,0,224,0.20), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, #0d1e4a 100%);
+    color:#fff;
+    padding:64px 0 56px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, transparent 70%, rgba(0,0,0,0.15) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M40 0H0v40' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/></svg>");
+    pointer-events:none;
+  }
+  .hero .inner{position:relative}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:5px 12px 5px 5px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:100px;
+    font-size:12px;letter-spacing:0.02em;
+    margin-bottom:20px;
+  }
+  .kicker .badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;
+    background:#fff;color:var(--navy);
+    border-radius:50%;font-weight:700;font-size:11px;
+  }
+  h1{
+    font-family:var(--font-title);
+    font-weight:700;
+    font-size:44px;
+    line-height:1.08;
+    letter-spacing:-0.025em;
+    margin:0 0 18px;
+    max-width:920px;
+  }
+  h1 .gradient{
+    background:linear-gradient(90deg,#8FA8FF 0%,#39D9BC 60%,#C69BFF 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .lede{
+    font-size:17px;line-height:1.55;
+    max-width:820px;
+    opacity:0.90;
+    margin:0 0 28px;
+  }
+  .byline{
+    font-size:13.5px;
+    letter-spacing:0.02em;
+    color:rgba(255,255,255,0.72);
+    margin:6px 0 24px;
+    font-weight:500;
+  }
+  .cta-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:6px;
+  }
+  .cta{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:100px;
+    color:#fff;font-size:13.5px;font-weight:500;
+    cursor:pointer;
+    transition:background 0.15s ease,transform 0.1s ease;
+  }
+  .cta:hover{background:rgba(255,255,255,0.18);text-decoration:none;transform:translateY(-1px)}
+  .cta.primary{background:#fff;color:var(--navy);border-color:#fff}
+  .cta.primary:hover{background:#F1F3FE}
+
+  /* ── Section shell ──────────────────────────────────────────────────────── */
+  section.block{padding:48px 0}
+  section.block.tight{padding:28px 0 36px}
+  .section-head{
+    margin-bottom:22px;
+  }
+  .section-title{
+    font-family:var(--font-title);
+    font-size:26px;font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--ink);margin:0;
+    line-height:1.2;
+  }
+  /* ── Thesis banner ─────────────────────────────────────────────────────── */
+  .thesis{
+    background:linear-gradient(135deg,var(--navy) 0%,#182858 100%);
+    color:#fff;
+    border-radius:var(--radius-lg);
+    padding:32px 36px;
+    font-size:19px;line-height:1.5;
+    font-weight:500;letter-spacing:-0.005em;
+    box-shadow:var(--shadow-2);
+    position:relative;overflow:hidden;
+  }
+  .thesis::before{
+    content:"";position:absolute;top:-40%;right:-10%;
+    width:400px;height:400px;
+    background:radial-gradient(circle,rgba(15,41,255,0.35) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .thesis strong{
+    background:linear-gradient(90deg,#8FA8FF 0%,#39D9BC 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    font-weight:700;
+  }
+  /* ── Take-home cards (six shifts) ──────────────────────────────────────── */
+  .takehome-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .th-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    position:relative;overflow:hidden;
+    transition:transform 0.15s ease,box-shadow 0.15s ease;
+  }
+  .th-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+  .th-card .num{
+    font-size:13px;font-weight:700;
+    color:var(--accent);
+    letter-spacing:0.06em;
+    margin-bottom:10px;
+    font-family:var(--font-mono);
+  }
+  .th-card h3{
+    font-family:var(--font-title);
+    font-size:16.5px;font-weight:700;
+    line-height:1.3;letter-spacing:-0.01em;
+    color:var(--ink);margin:0 0 8px;
+  }
+  .th-card p{
+    font-size:13.5px;color:var(--muted);line-height:1.5;margin:0;
+  }
+  .th-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--accent,var(--blue));
+  }
+
+  /* ── Reference pills (linking take-homes / shifts → papers) ────────────── */
+  .refs{
+    display:flex;flex-wrap:wrap;gap:6px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+  }
+  .refs .refs-lbl{
+    display:inline-flex;align-items:center;
+    font-size:10px;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--muted);
+    margin-right:2px;
+    font-family:var(--font-mono);
+  }
+  .ref{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px 4px 8px;
+    border:1px solid var(--ref-color,var(--line));
+    color:var(--ref-color,var(--ink));
+    background:#fff;
+    border-radius:100px;
+    font-size:11px;font-weight:600;
+    letter-spacing:0.005em;
+    cursor:pointer;
+    transition:background 0.12s ease,color 0.12s ease,transform 0.1s ease,box-shadow 0.15s ease;
+    text-decoration:none;
+    line-height:1.2;
+    font-family:var(--font-body);
+  }
+  .ref::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--ref-color,var(--ink));
+    flex-shrink:0;
+  }
+  .ref::after{
+    content:"↗";
+    font-size:10px;
+    opacity:0.55;
+    margin-left:1px;
+    transition:opacity 0.12s ease;
+  }
+  .ref:hover{
+    background:var(--ref-color,var(--ink));
+    color:#fff;
+    transform:translateY(-1px);
+    box-shadow:0 4px 12px rgba(11,26,58,0.10);
+    text-decoration:none;
+  }
+  .ref:hover::before{background:#fff}
+  .ref:hover::after{opacity:1}
+
+  .shift .refs{margin-top:auto;padding-top:12px}
+  .shift .refs .refs-lbl{display:none}
+  .shift .ref{font-size:10.5px;padding:3px 9px 3px 7px}
+  .shift .ref::before{width:5px;height:5px}
+
+  /* ── Five shifts (compact horizontal) ──────────────────────────────────── */
+  .shifts{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:16px;margin-top:20px;
+  }
+  .shift{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 20px;
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .shift .n{
+    display:inline-flex;width:26px;height:26px;
+    background:var(--accent,var(--blue));color:#fff;
+    border-radius:50%;font-size:11px;font-weight:700;
+    align-items:center;justify-content:center;
+    margin-bottom:12px;font-family:var(--font-mono);
+  }
+  .shift h4{
+    font-family:var(--font-title);
+    font-size:14px;font-weight:700;
+    color:var(--accent,var(--ink));
+    margin:0 0 10px;line-height:1.3;
+    min-height:36px;
+  }
+  .shift .lbl{
+    font-size:10.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.05em;
+    color:var(--muted);margin:8px 0 4px;
+  }
+  .shift .txt{
+    font-size:12.5px;color:var(--ink);line-height:1.45;
+  }
+  .shift .txt.mut{color:var(--muted)}
+
+  /* ── Filter row ─────────────────────────────────────────────────────────── */
+  .filters{
+    background:var(--bg-2);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    display:flex;align-items:center;gap:14px;
+    box-shadow:var(--shadow-1);
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    position:sticky;top:12px;
+    z-index:20;
+    backdrop-filter:blur(10px);
+  }
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px}
+  .filter-lbl{
+    font-size:11px;text-transform:uppercase;letter-spacing:0.06em;
+    color:var(--muted);font-weight:600;margin-right:4px;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px;
+    background:var(--chip);
+    border:1px solid transparent;
+    border-radius:100px;
+    font-size:12.5px;
+    color:var(--ink);font-weight:500;
+    cursor:pointer;
+    transition:all 0.12s ease;
+    user-select:none;
+    font-family:var(--font-body);
+  }
+  .chip:hover{background:#E7EAF3}
+  .chip.active{
+    background:var(--ink);color:#fff;
+  }
+  .chip .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .search{
+    flex:1;min-width:200px;max-width:320px;margin-left:auto;
+    padding:8px 14px;font-size:13px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    background:var(--chip);
+    font-family:var(--font-body);
+    color:var(--ink);
+    transition:all 0.12s ease;
+  }
+  .search:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(15,41,255,0.08)}
+  .clear{
+    background:none;border:none;color:var(--muted);
+    font-size:12px;cursor:pointer;padding:6px 8px;
+  }
+  .clear:hover{color:var(--red)}
+
+  /* ── Paper cards ───────────────────────────────────────────────────────── */
+  .paper-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(400px,1fr));
+    gap:20px;
+  }
+  .paper{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow-1);
+    transition:transform 0.15s ease,box-shadow 0.15s ease,border-color 0.15s ease;
+    position:relative;
+  }
+  .paper:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-2);
+    border-color:var(--line);
+  }
+  .paper.hidden{display:none}
+  .paper .bar{height:4px;background:var(--accent,var(--blue))}
+  .paper-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+  .paper-tags{
+    display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;
+  }
+  .tag{
+    font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;
+    padding:3px 9px;
+    background:var(--chip);color:var(--muted);
+    border-radius:100px;
+  }
+  .tag.focus{
+    background:transparent;
+    border:1px solid var(--accent,var(--blue));
+    color:var(--accent,var(--blue));
+  }
+  .paper h3{
+    font-family:var(--font-title);
+    font-size:16px;font-weight:700;line-height:1.32;
+    letter-spacing:-0.01em;
+    color:var(--ink);margin:0 0 6px;
+  }
+  .paper .who{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.4}
+  .paper-row{
+    display:flex;gap:14px;margin-bottom:14px;
+  }
+  .thumb{
+    flex-shrink:0;
+    width:110px;aspect-ratio:0.773;
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    background:var(--chip);
+    box-shadow:var(--shadow-1);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .hook{
+    font-size:13.5px;line-height:1.5;color:var(--ink-2);
+    margin:0;flex:1;
+  }
+  .paper-cta{
+    display:flex;gap:8px;margin-top:auto;padding-top:14px;
+    border-top:1px solid var(--line-2);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:12.5px;font-weight:600;
+    cursor:pointer;text-decoration:none;
+    transition:all 0.12s ease;
+    font-family:var(--font-body);
+    border:1px solid transparent;
+  }
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:var(--navy-2);text-decoration:none}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
+
+  /* ── Modal ──────────────────────────────────────────────────────────────── */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(11,26,58,0.55);
+    display:none;align-items:flex-start;justify-content:center;
+    padding:40px 20px;z-index:100;
+    overflow-y:auto;
+    backdrop-filter:blur(6px);
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:var(--bg-2);
+    max-width:1080px;width:100%;
+    border-radius:14px;
+    box-shadow:var(--shadow-3);
+    overflow:hidden;
+    animation:pop 0.18s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(0.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  .modal-head{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:24px 30px 26px;
+    position:relative;
+  }
+  .modal-head::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:var(--accent,var(--blue));
+  }
+  .modal-head .close{
+    position:absolute;top:16px;right:18px;
+    background:rgba(255,255,255,0.10);border:none;color:#fff;
+    width:34px;height:34px;border-radius:50%;
+    font-size:18px;cursor:pointer;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.12s ease;
+  }
+  .modal-head .close:hover{background:rgba(255,255,255,0.20)}
+  .modal-head h2{
+    font-family:var(--font-title);
+    font-size:22px;font-weight:700;line-height:1.28;
+    letter-spacing:-0.015em;
+    margin:6px 0 10px;
+    padding-right:48px;
+  }
+  .modal-head .meta{font-size:13px;opacity:0.85;line-height:1.5}
+  .modal-head .focus-pill{
+    display:inline-flex;align-items:center;
+    margin-top:12px;
+    padding:5px 12px;
+    background:rgba(255,255,255,0.14);
+    border-radius:100px;font-size:11.5px;font-weight:600;
+    letter-spacing:0.02em;text-transform:uppercase;
+  }
+
+  .modal-body{
+    display:grid;grid-template-columns:280px 1fr;
+    gap:26px;padding:26px 30px;
+  }
+  .modal-thumb{
+    width:100%;aspect-ratio:0.773;
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    background:var(--chip);
+  }
+  .modal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .panels{display:flex;flex-direction:column;gap:14px}
+  .panel{
+    background:var(--bg);
+    border-left:4px solid var(--accent,var(--blue));
+    padding:14px 18px 16px;border-radius:0 8px 8px 0;
+  }
+  .panel.value{background:linear-gradient(90deg,#EEF3FA 0%,var(--bg) 100%)}
+  .panel h3{
+    font-family:var(--font-title);
+    font-size:11.5px;font-weight:700;
+    color:var(--accent,var(--blue));
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin:0 0 8px;
+  }
+  .panel p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink)}
+  .modal-cta{
+    display:flex;gap:10px;
+    padding:16px 30px;background:var(--bg);
+    border-top:1px solid var(--line);
+  }
+
+  /* ── Stack ──────────────────────────────────────────────────────────────── */
+  .stack{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:32px 36px 36px;
+    box-shadow:var(--shadow-1);
+  }
+  .stack-layers{display:flex;flex-direction:column;gap:8px}
+  .layer{
+    display:grid;grid-template-columns:40px 200px 1fr 240px;
+    gap:16px;align-items:center;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:8px;background:var(--bg-2);
+    border-left-width:4px;
+    transition:transform 0.12s ease,box-shadow 0.12s ease;
+  }
+  .layer:hover{transform:translateX(2px);box-shadow:var(--shadow-1)}
+  .layer .lnum{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;font-size:11px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);
+  }
+  .layer .lname{font-weight:700;font-size:14px;letter-spacing:-0.01em}
+  .layer .lwhat{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .layer .lref{
+    background:var(--chip);
+    padding:8px 12px;border-radius:100px;
+    font-size:11.5px;font-weight:600;letter-spacing:0.01em;
+    text-align:center;cursor:pointer;
+    transition:background 0.12s ease;
+  }
+  .layer .lref:hover{background:#E7EAF3}
+
+  /* ── Utility ────────────────────────────────────────────────────────────── */
+  .empty{
+    grid-column:1/-1;
+    padding:60px 20px;text-align:center;color:var(--muted);
+    background:var(--bg-2);border-radius:var(--radius);
+    display:none;
+  }
+  .empty.show{display:block}
+
+  /* ── Responsive ─────────────────────────────────────────────────────────── */
+  @media (max-width:960px){
+    h1{font-size:34px}
+    .shifts{grid-template-columns:repeat(2,1fr)}
+    .modal-body{grid-template-columns:1fr}
+    .modal-thumb{max-width:240px;margin:0 auto}
+    .layer{grid-template-columns:40px 1fr;gap:10px}
+    .layer .lwhat,.layer .lref{grid-column:1/-1;padding-left:52px}
+    .layer .lref{padding-left:12px;text-align:left}
+  }
+  @media (max-width:520px){
+    .shifts{grid-template-columns:1fr}
+    .paper-row{flex-direction:column}
+    .thumb{width:100%;aspect-ratio:auto;max-height:220px}
+  }
+
+  /* ── Print ──────────────────────────────────────────────────────────────── */
+  @media print{
+    .filters,.paper-cta,.modal-overlay,.cta-row,.hero::before{display:none !important}
+    body{background:#fff}
+    .paper{break-inside:avoid;box-shadow:none;border:1px solid #666}
+    .hero{background:var(--navy) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Hero ──────────────────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="inner">
+    <span class="kicker"><span class="badge">S</span>Focused literature review</span>
+    <h1><span class="gradient">STAI-X 2026</span> &amp; <span class="gradient">JSM 2026</span></h1>
+    <p class="byline">Xiu Huang</p>
+    <div class="cta-row">
+      <a class="cta primary" href="#papers">Jump to papers →</a>
+      <a class="cta" href="#stack">See the analysis stack</a>
+      <a class="cta" href="#themes">Read the themes first</a>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Thesis ────────────────────────────────────────────────────────────── -->
+<section class="block tight" id="themes">
+  <div class="inner">
+    <div class="thesis">
+      The field has stopped asking <strong>"how accurate is the model"</strong>
+      and started asking <strong>"how do we prove the model deserves to be
+      trusted with a decision."</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Take-home messages ────────────────────────────────────────────────── -->
+<section class="block tight">
+  <div class="inner">
+    <div class="section-head">
+      <h2 class="section-title">Six things worth remembering</h2>
+    </div>
+    <div class="takehome-grid" id="takehome-grid"></div>
+  </div>
+</section>
+
+<!-- ─── Five shifts ───────────────────────────────────────────────────────── -->
+<section class="block tight">
+  <div class="inner">
+    <div class="section-head">
+      <h2 class="section-title">Five shifts worth knowing about</h2>
+    </div>
+    <div class="shifts" id="shifts-grid"></div>
+  </div>
+</section>
+
+<!-- ─── Papers ────────────────────────────────────────────────────────────── -->
+<section class="block" id="papers">
+  <div class="inner">
+    <div class="section-head">
+      <h2 class="section-title">Ten papers read in full</h2>
+    </div>
+
+    <div class="filters" role="toolbar" aria-label="Filters">
+      <span class="filter-lbl">Theme</span>
+      <div class="filter-group" id="theme-filters"></div>
+      <span class="filter-lbl">Venue</span>
+      <div class="filter-group" id="venue-filters"></div>
+      <input type="search" class="search" id="search" placeholder="Search titles &amp; authors…" />
+      <button class="clear" onclick="clearFilters()">Clear</button>
+    </div>
+
+    <div class="paper-grid" id="paper-grid"></div>
+    <div class="empty" id="empty">
+      <strong>No papers match the current filters.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Integrated stack ─────────────────────────────────────────────────── -->
+<section class="block" id="stack">
+  <div class="inner">
+    <div class="section-head">
+      <h2 class="section-title">The papers as an analysis stack</h2>
+    </div>
+
+    <div class="stack">
+      <div class="stack-layers" id="stack-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Detail modal ─────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ─── Data + logic ─────────────────────────────────────────────────────── -->
+<script>
+/* ── Take-home messages ──────────────────────────────────────────────────── */
+const TAKEHOMES = [
+  {n:"01",color:"#0F29FF",title:"Computer-generated patient data is now a serious research tool",
+   body:"No longer just a way to pad a dataset. There are now rules for when it can and cannot be used to draw real conclusions.",
+   refs:["synth_causal"]},
+  {n:"02",color:"#8B0000",title:"A fake dataset can look perfect and still give the wrong answer",
+   body:"Synthetic data can pass every realism check and still get the treatment effect wrong. Realism is not the test.",
+   refs:["synth_causal"]},
+  {n:"03",color:"#21BF97",title:"\"How sure are you?\" is now expected to come with proof",
+   body:"Methods that attach an honest, checkable range to any prediction have matured and reached survival data, questionnaires and off-the-shelf AI tools.",
+   refs:["haps","wahkon","risk"]},
+  {n:"04",color:"#7D00E0",title:"AI validation can stop the moment the evidence is in",
+   body:"New methods let a reviewer keep probing an AI system, or a benchmark keep sampling, and stop as soon as a pass/fail verdict is clear — with the statistical guarantee holding no matter how many looks you take.",
+   refs:["audit","stavat"]},
+  {n:"05",color:"#FD6E0B",title:"AI-run analysis works best with guard rails, not free rein",
+   body:"What was demonstrated to work is the safety architecture around the AI. Every benchmark showed people plus AI beating AI on its own.",
+   refs:["hipaa","lambda","agentds"]},
+  {n:"06",color:"#081538",title:"How you check the AI turned out to be the hard part",
+   body:"A bad score often means the marking scheme is wrong, not the AI. Build the way you measure before you trust the measurement.",
+   refs:["grading"]},
+];
+
+/* ── Five shifts (compact) ───────────────────────────────────────────────── */
+const SHIFTS = [
+  {color:"#21BF97",title:"Simulated patient data grew up",
+   what:"Computer-generated patients used to help answer real questions, with clear rules for when the answer still holds.",
+   why:"Lets us get more out of studies where an expensive test was only run on some patients.",
+   refs:["synth_causal"]},
+  {color:"#0F29FF",title:"Honest uncertainty became standard",
+   what:"Instead of a single predicted number, models now give a range that is right a stated percentage of the time.",
+   why:"Turns a prediction into something you can actually base a decision on.",
+   refs:["haps","wahkon","risk"]},
+  {color:"#7D00E0",title:"Adaptive AI evaluation stopped being a penalty",
+   what:"A reviewer or benchmark can keep probing an AI system, decide what to test next, and stop the moment the verdict is clear — with the statistics still valid.",
+   why:"Cheaper certification runs and expert-led audits that still count as formal evidence.",
+   refs:["audit","stavat"]},
+  {color:"#FD6E0B",title:"AI analysis moved to safety engineering",
+   what:"The progress was in fencing the AI in — safe data access, automatic checking, keeping a person in the loop.",
+   why:"The reusable part is the architecture, not any particular AI model.",
+   refs:["lambda","hipaa","agentds"]},
+  {color:"#081538",title:"Working with less data than you want",
+   what:"Methods for when you only have summary numbers, partial measurements, or records that cannot be reliably linked.",
+   why:"Driven by cost and privacy limits — the same ones every regulated environment runs into.",
+   refs:["stavat","haps"]},
+];
+
+/* ── Papers ──────────────────────────────────────────────────────────────── */
+const PAPERS = [
+  // ── Theme: synthetic data ──────────────────────────────────────────────
+  {
+    id:"synth_causal",
+    hex:"#8B0000",theme:"synthetic",theme_label:"Synthetic data",
+    title:"Generative Synthetic Data for Causal Inference: Pitfalls, Remedies, Opportunities",
+    authors:"Yichen Xu · UC Berkeley",
+    venue:"STAI-X 2026 · paper track",
+    venue_short:"STAI-X 2026",
+    scope:"Synthetic data · causal fidelity",
+    hook:"Fully generative synthesizers preserve prediction while distorting treatment-effect estimates. A hybrid framework — generate covariates, model treatment and outcome mechanisms separately — restores causal fidelity.",
+    what:"Formalises why fully generative tabular synthesizers (GANs, CTGAN, LLM-based) preserve predictive utility while distorting the ATE. The failure is structural: prediction loss penalises treatment-effect error only through an overlap-weighted term, so under imbalance a generator can reproduce dominant observed outcomes while under-learning intervention contrasts. Proposes a hybrid framework: generate covariates, but model treatment and outcome mechanisms separately. Evaluates ATE preservation, augmentation for positivity, and diagnostic simulation engines for benchmarking OR / IPW / AIPW / TMLE before real analysis.",
+    results:"Across controlled simulations the hybrid construction improves causal fidelity relative to fully generative baselines under varying overlap, covariate dimension, seed sample size, and effect complexity, including a logistic outcome-model misspecification check. On the ACTG application the hybrid shows improved predictive fidelity and provides finite-sample benchmarking capability. LLM-based hybrid synthesis is often more faithful than CTGAN where causal fidelity can be measured.",
+    value:"Wherever we consider a simulated dataset or external control arm for a treatment-effect question, this paper is the acceptance test. Realism, TSTR, and privacy distance do not tell us whether the simulation is safe for the effect estimate. Adopt this standard now and it prevents an expensive discovery later that a synthetic-control arm quietly flattened the treatment effect.",
+    image:"assets/title_pages/synth_causal.png",
+    venue_url:"https://openreview.net/pdf?id=TJEa5KC7jQ",
+  },
+
+  // ── Theme: calibrated predictions ──────────────────────────────────────
+  {
+    id:"haps",
+    hex:"#7D00E0",theme:"predictions",theme_label:"Calibrated predictions",
+    title:"History-Aware Conformal Prediction Sets for Censored Time-to-Event Outcomes",
+    authors:"Wang, Levis, Yang, Han · Northeastern / Duke",
+    venue:"STAI-X 2026 · poster track · rating 7.0/10",
+    venue_short:"STAI-X 2026",
+    scope:"Individual survival intervals",
+    hook:"Individual survival prediction sets that use covariate histories up to a decision time, handle right censoring via IPCW, and cut interval length 60–75% at near-nominal coverage.",
+    what:"Existing conformal methods for time-to-event outcomes produce intervals too wide to support decisions because they calibrate at the time origin using only baseline covariates. HAPS constructs individual-level prediction sets using covariate histories observed up to a decision time τ, targeting coverage among individuals event-free at τ. Right censoring is handled via inverse probability of censoring weighting adjusted for time-varying confounders, with PAAC (probably asymptotically approximately correct) coverage among survivors. Two doubly robust extensions weaken the reliance on consistent censoring-weight estimation.",
+    results:"HAPS and its doubly robust extensions reduce median prediction-interval length by up to 75% versus baseline comparators in simulation, while maintaining close-to-nominal coverage. On two public benchmark datasets, HAPS cuts median interval length by up to 60% for year-5 predictions. The coverage guarantee is model-agnostic — HAPS wraps any survival model, including one someone else built.",
+    value:"Wherever we produce individual survival forecasts — interim decisions, prognostic enrichment, phase-advance modelling — a point estimate is not enough. \"Month 14\" is not decision-ready; \"month 9 to month 22, right 90% of the time\" is. HAPS is the narrowest published route to that second form for censored TTE.",
+    image:"assets/title_pages/haps_conformal.png",
+    venue_url:"https://openreview.net/pdf?id=ckzVPKBLPC",
+  },
+  {
+    id:"wahkon",
+    hex:"#0F29FF",theme:"predictions",theme_label:"Calibrated predictions",
+    title:"Wahkon: A Statistically Principled Deep RKHS Superposition Network",
+    authors:"Chen, Zhong, Ma · Harvard / U. Georgia",
+    venue:"STAI-X 2026 · Paper Award",
+    venue_short:"STAI-X 2026",
+    scope:"Mechanistic + learning, honest ranges",
+    hook:"Unifies Kolmogorov's superposition principle with RKHS regularization. The penalized estimator is exactly the MAP under a hierarchical GP prior — with conformal-calibrated intervals at minimax-optimal rates.",
+    what:"A deep RKHS superposition network — each edge a learned univariate function drawn from a Reproducing Kernel Hilbert Space, with explicit layerwise complexity control. Proves a finite-dimensional deep representer theorem so training is tractable, and shows the penalized estimator is exactly the MAP under a hierarchical Gaussian-process prior — extending the spline/GP duality to deep compositions. Predictive inference via a conditional last-layer posterior with conformal-style calibration produces competitive-width prediction intervals with coverage guarantees.",
+    results:"Metric-entropy arguments establish minimax-optimal convergence rates under mild smoothness, clarifying how depth and width trade off with regularity. Empirically Wahkon outperforms multilayer perceptrons, Neural Tangent Kernels, and Kolmogorov–Arnold Networks across simulation benchmarks, and delivers accuracy, interpretability, and calibrated uncertainty on a single-cell CITE-seq study — three properties usually traded off against each other.",
+    value:"The \"combine a mechanistic scientific model with a learning layer and get honest ranges\" idea is exactly what Wahkon delivers, with proofs. Anywhere we have a domain-informed structural model (PK/PD, disease progression, wound healing, biomarker trajectories) plus residual variation, Wahkon gives per-patient predictions with intervals that are provably the right width.",
+    image:"assets/title_pages/wahkon.png",
+    venue_url:"https://openreview.net/pdf?id=pbHIU8XWtM",
+  },
+  {
+    id:"risk",
+    hex:"#081538",theme:"predictions",theme_label:"Calibrated predictions",
+    title:"Risk-Controlled Post-Processing of Decision Policies",
+    authors:"Anonymous (double-blind) · medical diagnosis + LLM routing",
+    venue:"STAI-X 2026 · poster track",
+    venue_short:"STAI-X 2026",
+    scope:"Safety wrapper on approved methods",
+    hook:"Bolts a probabilistic safety guarantee onto an already-approved policy; overrides only where a stated risk cutoff requires it, with an O(log n / n) excess-risk bound.",
+    what:"Given a deterministic baseline policy that a stakeholder wants to preserve — a validated analysis plan, a regulatory-approved decision rule, a locked-down v1 tool — constructs the most faithful post-processor whose probability of exceeding a user-specified loss cutoff is at most a target budget ε. At the population level the optimal rule has a threshold form: keep the baseline except where switching to a fallback action gives the largest reduction in conditional violation risk. Turns this into a finite-sample calibration algorithm with an O(log n / n) excess-risk bound under rank-stability conditions.",
+    results:"With an exact-safe fallback, delivers finite-sample expected risk control under exchangeability. On medical diagnosis and LLM-routing experiments, targeted switching meets or nearly meets the risk budget while changing the baseline substantially less than score-blind random mixing would. The excess-risk rate O(log n / n) is essentially parametric — validation sets do not need to be huge.",
+    value:"In regulated development we cannot casually replace a validated method just because something better appears. This is the mathematics that lets us keep the approved baseline and still improve the surrounding system: override only where a defined safety limit demands it, and know how often that happens by construction.",
+    image:"assets/title_pages/risk_controlled.png",
+    venue_url:"https://openreview.net/pdf?id=uevVteV1t0",
+  },
+
+  // ── Theme: anytime-valid ───────────────────────────────────────────────
+  {
+    id:"audit",
+    hex:"#FD6E0B",theme:"anytime",theme_label:"Anytime-valid inference",
+    title:"Adaptive Auditing of AI Systems with Anytime-Valid Guarantees",
+    authors:"Zhou, Vossler, Sivaraman, Mai, Feng · UCSF (Feng group)",
+    venue:"STAI-X 2026 · Stellar Abstract · rating 10/10",
+    venue_short:"STAI-X 2026",
+    scope:"Validation under realistic expert time",
+    hook:"Dueling e-processes: an auditor who cannot break the system has produced real evidence it works — with rigorous conclusions from as few as 20 samples.",
+    what:"Formalises AI auditing as two dueling hypothesis tests — the system's claim \"I am reliable everywhere\" versus the auditor's claim \"I can find where you are not\" — and proves the two are asymptotically complementary under sufficiently powerful auditing. Constructs dual e-processes that provide Safe Anytime-Valid Inference (SAVI) guarantees. Both tests remain valid however the auditor chooses samples, so adaptive testing no longer inflates Type I error the way fixed-sample inference would.",
+    results:"Adaptive testing paired with the dual e-processes controls Type I error under realistic annotation budgets and reaches rigorous conclusions in as few as 20 observations. An auditor who fails to break the system has produced real evidence — not just an absence of a red flag. Universally valid with finite-sample guarantees, so no asymptotic assumption to defend.",
+    value:"Signing off on an AI tool after subject-matter experts have poked at it currently looks like a judgement call. This is the statistical basis that turns it into a defensible certification: a reviewer who tries to break the system and cannot has generated real evidence.",
+    image:"assets/title_pages/anytime_audit.png",
+    venue_url:"https://openreview.net/pdf?id=xqm9iAunhi",
+  },
+  {
+    id:"stavat",
+    hex:"#7D00E0",theme:"anytime",theme_label:"Anytime-valid inference",
+    title:"STAVAT: Stratified Anytime-Valid Atom Sampling for LLM Tier Placement",
+    authors:"Vossler, Xia, Feng · UCSF",
+    venue:"STAI-X 2026 · Paper Award",
+    venue_short:"STAI-X 2026",
+    scope:"Anytime-valid threshold decisions",
+    hook:"e-processes without replacement + adaptive stratification + atom-level sampling cut judge calls 13–41% across 74 candidates × 5 benchmarks while certifying the same threshold verdict.",
+    what:"Many uses of multi-judge LLM benchmarks reduce to tier placement — deciding whether a candidate clears a cutoff — rather than recovering every entry of the N × J score matrix. STAVAT certifies the same tier that full-matrix evaluation would assign while revealing only a fraction of scores. Combines (i) e-processes for sampling without replacement, (ii) adaptive stratification of benchmark questions, (iii) atom sampling — the basic unit is a single (judge, question) entry rather than the whole judge panel. Anytime-validity means the guarantee holds however many entries have been observed.",
+    results:"Across 74 candidates and 5 benchmarks, STAVAT reduces judge calls by 13–41% compared to the standard approach while preserving the tier verdict. The authors are explicit about the boundary of the guarantee: it certifies you have sampled enough, not that the underlying judgements are themselves correct. Code is public.",
+    value:"The everyday version of this problem is not LLM benchmarking — it is any threshold-crossing decision from expensive partial evidence: interim futility calls, dose-selection screens, endpoint adjudication on a subset, model-comparison audits. STAVAT gives the mathematical basis for stopping when a threshold verdict is certain.",
+    image:"assets/title_pages/stavat.png",
+    venue_url:"https://openreview.net/pdf?id=I8z8nlZGve",
+  },
+
+  // ── Theme: agentic AI ──────────────────────────────────────────────────
+  {
+    id:"lambda",
+    hex:"#0F29FF",theme:"agentic",theme_label:"Agentic AI for analysis",
+    title:"LAMBDA: A Large Model Based Data Agent",
+    authors:"Sun, Han, Jiang, Qi, Sun, Yuan, Huang · HK PolyU",
+    venue:"JSM 2026 · published in JASA 2026 · open source",
+    venue_short:"JSM 2026",
+    scope:"AI code-generation architecture",
+    hook:"Two-agent (programmer + inspector) design with a key-value knowledge base and human-in-the-loop — the peer-reviewed reference architecture for AI-writes-analysis-code.",
+    what:"A two-agent code-generating data-analysis system. The programmer writes code from a natural-language instruction against an uploaded dataset; the inspector reads execution errors and issues refinement suggestions until the code runs or a maximum-attempts cap is hit. A Knowledge Integration mechanism stores curated resources as (description, code) key-value pairs; the highest cosine-similarity match above threshold θ is injected via in-context learning (\"Full\" mode) or split into an ICL usage example plus back-end code (\"Core\" mode). Runs on an IPython kernel; exports notebooks and auto-generates analysis reports; OpenAI-compatible interface.",
+    results:"Matched or beat 5-fold-CV R baselines on 4 classification datasets (AIDS Clinical Trials 175, NHANES, Breast Cancer Wisconsin, Wine) and 4 regression datasets (Concrete, Combined Cycle Power Plant, Abalone, Airfoil) with no human involvement. On the Knowledge Integration benchmark — Pattern Mining, Nearest Correlation Matrix, Fixed Points in Nonnegative Neural Networks — LAMBDA scored 1.00/1.00/1.00, matching Data Interpreter and TaskWeaver; five other systems scored 0.",
+    value:"The peer-reviewed prior art for the AI-writes-analysis-code pattern that many data-science teams are converging on. The programmer + inspector split gives a clean template for a two-agent workflow. The key-value knowledge base is a concrete mechanism for exposing a curated code library to the agent.",
+    image:"assets/title_pages/lambda.png",
+    venue_url:"https://www.tandfonline.com/doi/pdf/10.1080/01621459.2025.2510000",
+  },
+  {
+    id:"grading",
+    hex:"#8B0000",theme:"agentic",theme_label:"Agentic AI for analysis",
+    title:"Grading the Grader: Evaluating an Agentic Data Analysis System",
+    authors:"Zheng, Hsu · Columbia University",
+    venue:"STAI-X 2026 · paper track",
+    venue_short:"STAI-X 2026",
+    scope:"Evaluating an AI analyst",
+    hook:"Three-layer strict / lenient / human grading cascade tested on LAMBDA over 153 real tasks. 100% precision at both automated layers; pulling the answer out properly moved success from 26% to 86%.",
+    what:"Applies LAMBDA to 153 numerical QRData tasks from DSGym and evaluates how to grade its answers without fooling yourself. Builds a three-layer grading cascade with deliberately different failure profiles: strict regex, lenient LLM, snippet-based human inspection. Tests a keyword-anchored extraction pipeline against a naive last-number heuristic, and an iterative \"nudge\" prompt with and without re-injecting the original question.",
+    results:"Both automated graders hit 100% observed precision (0 of 70 false positives). The lenient LLM grader reaches 97% recall against human labels. Keyword-anchored extraction lifts the strict grader's recall by 60 percentage points versus the last-number heuristic. The iterative nudge lifts grading-run success from 36% to 97%. Re-injecting the original question with the nudge adds nothing.",
+    value:"The scoring layer of any AI analyst has to separate the tool's mistakes from the marker's mistakes — otherwise chasing a bad score just \"improves\" the marker. This is a ready-made template. The 26% → 86% finding is the practical warning: most early failures are output-parsing plumbing, not reasoning errors.",
+    image:"assets/title_pages/grading_grader.png",
+    venue_url:"https://openreview.net/pdf?id=N20spyvQHy",
+  },
+  {
+    id:"hipaa",
+    hex:"#21BF97",theme:"agentic",theme_label:"Agentic AI for analysis",
+    title:"A HIPAA-Safe Multi-Agent LLM Workflow for Data Science Research on CMS Medicaid Claims",
+    authors:"Chen, Yang, Simchi-Levi · Georgia Tech / MIT",
+    venue:"STAI-X 2026 · poster track",
+    venue_short:"STAI-X 2026",
+    scope:"Trust-boundary data access",
+    hook:"Schema-exact synthetic sandbox mirrors the real warehouse column-for-column; agent never touches real data; a six-month biostatistician job compressed to days.",
+    what:"Agentic AI workflow blueprint for translating a natural-language biomedical question into a correct SQL pipeline against the CMS Medicaid claims warehouse. Three parts: (1) governance that keeps every agent action on the public side of the institutional trust boundary; (2) a schema-exact synthetic Medicaid sandbox mirroring the institutional schema column-for-column, so SQL passing on the sandbox will either run on real data or fail for a non-schema reason; (3) a multi-agent prototype with a Critic that converts soft LLM hallucinations into hard compile-time errors, paired with canonical 5-stage gold-standard pipelines.",
+    results:"Six months of biostatistician effort compressed to \"days\" for equivalent studies. Warehouse spans three schema eras (MAX 2005–2012, MAX 2013–2015, TAF 2016+) plus the ICD-9 → ICD-10 boundary — every disease criterion must be expressed in both vocabularies. Demonstrated end-to-end on both a diabetes cohort and a lung-cancer cohort.",
+    value:"Every regulated data environment has the same trust-boundary problem — an AI agent cannot be given direct access to protected data without crossing a governance line. The empty-copy sandbox with an identical schema is the answer: failures point at the code, not at permissions. The workflow claim is portable even where the specific implementation is not.",
+    image:"assets/title_pages/hipaa_agent.png",
+    venue_url:"https://openreview.net/pdf?id=P63KWv4dQf",
+  },
+  {
+    id:"agentds",
+    hex:"#FD6E0B",theme:"agentic",theme_label:"Agentic AI for analysis",
+    title:"AgentDS: Benchmarking the Future of Human–AI Collaboration in Domain-Specific Data Science",
+    authors:"Anonymous · 29 teams, 80 participants, six industries",
+    venue:"STAI-X 2026 · poster track",
+    venue_short:"STAI-X 2026",
+    scope:"Human-in-the-loop reality check",
+    hook:"17 challenges across six industries; AI-only baselines land at or below the median human; the strongest solutions always come from human-AI collaboration.",
+    what:"An open competition benchmark designed to distinguish AI-only solutions from human-AI teams on domain-specific data-science tasks. 17 challenges across commerce, food production, healthcare, insurance, manufacturing, and retail banking — each requiring problem formulation, domain knowledge, multimodal evidence, and judgement under imperfect information. 29 teams and 80 participants let the authors compare human-AI collaboration head-to-head against AI-only baselines using the same tools.",
+    results:"Current AI agents struggle with domain-specific reasoning. AI-only baselines land at or below the median of competition participants across the 17 challenges. The strongest solutions on every task come from human-AI collaboration. Positioned as empirical counter-evidence to end-to-end AI-analyst claims, and identifies where human expertise still provides advantage: problem formulation, feature construction with domain nuance, and judgement calls under ambiguous data.",
+    value:"Every conversation about deploying an AI analyst hits the same question: how much can be automated? AgentDS is the largest published data point on that question — and the answer today is \"less than the marketing suggests.\" Empirical backing for a human-in-the-loop design as the default.",
+    image:"assets/title_pages/agentds.png",
+    venue_url:"https://openreview.net/pdf?id=uJb1U92DTw",
+  },
+];
+
+const THEMES = ["all","synthetic","predictions","anytime","agentic"];
+const THEME_LABEL = {
+  synthetic:"Synthetic data",
+  predictions:"Calibrated predictions",
+  anytime:"Anytime-valid",
+  agentic:"Agentic AI",
+};
+
+/* ── Analysis stack — numbered top-down in architectural order ────────────
+   (top of the stack = highest-level abstraction; bottom = data plumbing) */
+const STACK = [
+  {n:"01",hex:"#081538",name:"Governance",
+   what:"Preserve the validated baseline; override only where a stated safety cutoff demands it, with a finite-sample probabilistic guarantee.",
+   ref:"Risk-Controlled Post-Processing", id:"risk"},
+  {n:"02",hex:"#FD6E0B",name:"Validation",
+   what:"Sign off a new version with dueling e-processes; an auditor who cannot break it has produced real evidence — realistic within expert time.",
+   ref:"Adaptive Auditing (Feng)", id:"audit"},
+  {n:"03",hex:"#7D00E0",name:"Uncertainty",
+   what:"Turn every individual prediction into an honest, checkable range — model-agnostic, history-aware, censoring-aware.",
+   ref:"History-Aware Conformal Sets", id:"haps"},
+  {n:"04",hex:"#8B0000",name:"Evaluation",
+   what:"Score the AI analyst with a strict / lenient / human cascade; separate tool errors from marker errors before quoting a number.",
+   ref:"Grading the Grader", id:"grading"},
+  {n:"05",hex:"#0F29FF",name:"Code-generation core",
+   what:"Two-agent (programmer + inspector) design with a key-value knowledge base for a curated code library and a human-in-the-loop hook.",
+   ref:"LAMBDA", id:"lambda"},
+  {n:"06",hex:"#21BF97",name:"Data access",
+   what:"Empty-copy schema-exact sandbox mirrors the real warehouse column-for-column; the agent never touches real study data.",
+   ref:"HIPAA-Safe Multi-Agent", id:"hipaa"},
+];
+
+/* ── State + rendering ───────────────────────────────────────────────────── */
+const state = { theme:"all", venue:"all", search:"" };
+const VENUES = ["all", ...new Set(PAPERS.map(p => p.venue_short))];
+
+/* Short display names for reference pills → paper modal */
+const REF_SHORT = {
+  synth_causal: "Synth Causal (Xu)",
+  haps:         "HAPS",
+  wahkon:       "Wahkon",
+  risk:         "Risk-Controlled",
+  audit:        "Feng Audit",
+  stavat:       "STAVAT",
+  lambda:       "LAMBDA",
+  grading:      "Grading the Grader",
+  hipaa:        "HIPAA-Safe",
+  agentds:      "AgentDS",
+};
+
+function renderRefs(refs){
+  if (!refs || !refs.length) return "";
+  const pills = refs.map(id => {
+    const p = PAPERS.find(x => x.id === id);
+    if (!p) return "";
+    const label = REF_SHORT[id] || p.title;
+    return `<button class="ref" style="--ref-color:${p.hex}" onclick="openModal('${id}')" title="${h(p.title)}">${h(label)}</button>`;
+  }).join("");
+  return `<div class="refs"><span class="refs-lbl">Papers</span>${pills}</div>`;
+}
+
+function h(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+
+function renderTakehomes(){
+  const el = document.getElementById("takehome-grid");
+  el.innerHTML = TAKEHOMES.map(t => `
+    <div class="th-card" style="--accent:${t.color}">
+      <div class="num" style="color:${t.color}">${t.n}</div>
+      <h3>${h(t.title)}</h3>
+      <p>${h(t.body)}</p>
+      ${renderRefs(t.refs)}
+    </div>
+  `).join("");
+}
+
+function renderShifts(){
+  const el = document.getElementById("shifts-grid");
+  el.innerHTML = SHIFTS.map((s, i) => `
+    <div class="shift" style="--accent:${s.color}">
+      <span class="n" style="background:${s.color}">${String(i+1).padStart(2,'0')}</span>
+      <h4 style="color:${s.color}">${h(s.title)}</h4>
+      <div class="lbl">What it means</div>
+      <p class="txt">${h(s.what)}</p>
+      <div class="lbl">Why it matters</div>
+      <p class="txt mut">${h(s.why)}</p>
+      ${renderRefs(s.refs)}
+    </div>
+  `).join("");
+}
+
+function renderFilters(){
+  const t = document.getElementById("theme-filters");
+  t.innerHTML = THEMES.map(k => {
+    const label = k === "all" ? "All themes" : THEME_LABEL[k];
+    const paper = PAPERS.find(p => p.theme === k);
+    const dot = (k !== "all" && paper) ? `<span class="dot" style="background:${paper.hex}"></span>` : "";
+    const active = state.theme === k ? " active" : "";
+    return `<button class="chip${active}" onclick="setTheme('${k}')">${dot}${h(label)}</button>`;
+  }).join("");
+  const v = document.getElementById("venue-filters");
+  v.innerHTML = VENUES.map(k => {
+    const label = k === "all" ? "All venues" : k;
+    const active = state.venue === k ? " active" : "";
+    return `<button class="chip${active}" onclick="setVenue('${k}')">${h(label)}</button>`;
+  }).join("");
+}
+
+function filtered(){
+  const q = state.search.trim().toLowerCase();
+  return PAPERS.filter(p => {
+    if (state.theme !== "all" && p.theme !== state.theme) return false;
+    if (state.venue !== "all" && p.venue_short !== state.venue) return false;
+    if (q && !(p.title.toLowerCase().includes(q) || p.authors.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function renderPapers(){
+  const grid = document.getElementById("paper-grid");
+  const list = filtered();
+  grid.innerHTML = list.map(p => `
+    <article class="paper" style="--accent:${p.hex}" data-id="${p.id}">
+      <div class="bar"></div>
+      <div class="paper-body">
+        <div class="paper-tags">
+          <span class="tag focus" style="--accent:${p.hex}">${h(p.scope)}</span>
+          <span class="tag">${h(p.venue_short)}</span>
+        </div>
+        <h3>${h(p.title)}</h3>
+        <p class="who">${h(p.authors)}</p>
+        <div class="paper-row">
+          <div class="thumb"><img src="${p.image}" alt="" loading="lazy" /></div>
+          <p class="hook">${h(p.hook)}</p>
+        </div>
+        <div class="paper-cta">
+          <button class="btn primary" onclick="openModal('${p.id}')">Read summary</button>
+          ${p.venue_url ? `<a class="btn ghost" href="${p.venue_url}" target="_blank" rel="noopener">Full text ↗</a>` : ""}
+        </div>
+      </div>
+    </article>
+  `).join("");
+  document.getElementById("empty").classList.toggle("show", list.length === 0);
+}
+
+function renderStack(){
+  const el = document.getElementById("stack-rows");
+  el.innerHTML = STACK.map(s => `
+    <div class="layer" style="--accent:${s.hex};border-left-color:${s.hex}">
+      <div class="lnum" style="background:${s.hex}">${s.n}</div>
+      <div class="lname" style="color:${s.hex}">${h(s.name)}</div>
+      <div class="lwhat">${h(s.what)}</div>
+      <div class="lref" style="color:${s.hex}" onclick="openModal('${s.id}')">${h(s.ref)} →</div>
+    </div>
+  `).join("");
+}
+
+/* ── Modal ──────────────────────────────────────────────────────────────── */
+function openModal(id){
+  const p = PAPERS.find(x => x.id === id);
+  if (!p) return;
+  const m = document.getElementById("modal-content");
+  m.style.setProperty("--accent", p.hex);
+  m.innerHTML = `
+    <div class="modal-head" style="--accent:${p.hex}">
+      <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+      <h2>${h(p.title)}</h2>
+      <div class="meta">${h(p.authors)}<br />${h(p.venue)}</div>
+      <div class="focus-pill">${h(p.scope)}</div>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-thumb"><img src="${p.image}" alt="" /></div>
+      </div>
+      <div class="panels" style="--accent:${p.hex}">
+        <div class="panel">
+          <h3 style="color:${p.hex}">What the paper does</h3>
+          <p>${h(p.what)}</p>
+        </div>
+        <div class="panel">
+          <h3 style="color:${p.hex}">Numbers reported</h3>
+          <p>${h(p.results)}</p>
+        </div>
+        <div class="panel value" style="border-left-color:${p.hex}">
+          <h3 style="color:${p.hex}">Why this matters</h3>
+          <p>${h(p.value)}</p>
+        </div>
+      </div>
+    </div>
+    ${p.venue_url ? `<div class="modal-cta"><a class="btn primary" href="${p.venue_url}" target="_blank" rel="noopener">Full text ↗</a></div>` : ""}
+  `;
+  document.getElementById("modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  history.replaceState(null, "", "#" + id);
+}
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+  document.body.style.overflow = "";
+  if (location.hash) history.replaceState(null, "", location.pathname);
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function setTheme(t){ state.theme = t; renderFilters(); renderPapers(); }
+function setVenue(v){ state.venue = v; renderFilters(); renderPapers(); }
+function clearFilters(){
+  state.theme = "all"; state.venue = "all"; state.search = "";
+  document.getElementById("search").value = "";
+  renderFilters(); renderPapers();
+}
+document.getElementById("search").addEventListener("input", e => {
+  state.search = e.target.value; renderPapers();
+});
+
+/* ── Boot ────────────────────────────────────────────────────────────────── */
+renderTakehomes();
+renderShifts();
+renderFilters();
+renderPapers();
+renderStack();
+if (location.hash){
+  const id = location.hash.slice(1);
+  if (PAPERS.find(p => p.id === id)) openModal(id);
+}
+</script>
+</body>
+</html>

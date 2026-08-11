@@ -1,0 +1,11 @@
+# Preview screenshots — regenerated on demand, not committed
+_previews/
+# Source PDFs — not redistributed on public GitHub (copyright).
+# Delete this line only if deploying to an internal, access-controlled host.
+pdfs/
+# Internal deployment guide — public repos shouldn't ship this.
+# Delete this line if the deploy target is an internal-access host.
+DEPLOYMENT.md
+# OS junk
+.DS_Store
+Thumbs.db
